@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1c2c">
+  <title>Apply · Keith Sweat Fan Card</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
+  <style>
+    :root {
+      --ink: #0b1c2c;
+      --ink-soft: #132b40;
+      --gold: #c6a76b;
+      --gold-light: #e5d2a4;
+      --paper: #f7f5f0;
+      --muted: #77818a;
+      --line: #e6e2d9;
+      --white: #fff;
+      --danger: #a33a35;
+      --shadow: 0 18px 55px rgba(11, 28, 44, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .topbar {
+      background: var(--ink);
+      color: white;
+      border-bottom: 1px solid rgba(198,167,107,.35);
+    }
+
+    .nav-inner {
+      width: min(1120px, calc(100% - 40px));
+      min-height: 76px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: white;
+      text-decoration: none;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .home-link {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 80% 10%, rgba(198,167,107,.14), transparent 42%),
+        var(--ink);
+      color: white;
+      padding: 56px 20px 86px;
+    }
+
+    .hero-inner {
+      width: min(920px, 100%);
+      margin: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 12px 0 14px;
+      font: 700 clamp(2.5rem, 6vw, 4.2rem)/1.05 "Cormorant Garamond", serif;
+    }
+
+    .hero p {
+      max-width: 590px;
+      margin: auto;
+      color: #c7d0d8;
+      font-size: .95rem;
+    }
+
+    .hero-note {
+      margin-top: 22px !important;
+      font-size: .75rem !important;
+      color: #aeb9c2 !important;
+    }
+
+    .page {
+      width: min(920px, calc(100% - 32px));
+      margin: -42px auto 80px;
+      position: relative;
+    }
+
+    .application-card,
+    .status-card {
+      background: var(--white);
+      border: 1px solid rgba(11,28,44,.07);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .application-card { overflow: hidden; }
+
+    .card-top { padding: 26px 32px 0; }
+
+    .step-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      display: flex;
+      gap: 7px;
+      margin-top: 13px;
+    }
+
+    .progress-track i {
+      height: 4px;
+      flex: 1;
+      border-radius: 99px;
+      background: #e8e6e1;
+    }
+
+    .progress-track i.active { background: var(--gold); }
+
+    .form-content { padding: 30px 32px 34px; }
+
+    .form-content h2,
+    .status-card h2,
+    .success-card h2 {
+      margin: 0 0 8px;
+      font: 700 2rem/1.1 "Cormorant Garamond", serif;
+    }
+
+    .intro {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: .87rem;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #344453;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      font-size: 16px;
+      min-height: 48px;
+      border: 1px solid #dcdedc;
+      border-radius: 9px;
+      padding: 12px 13px;
+      background: #fff;
+      color: var(--ink);
+      font: 400 .88rem Inter, sans-serif;
+      outline: none;
+    }
+
+    textarea { resize: vertical; min-height: 96px; }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(198,167,107,.14);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0;
+      color: #4f5b65;
+      font-size: .82rem;
+      font-weight: 500;
+    }
+
+    .check-row input {
+      width: 17px;
+      min-height: 17px;
+      
+      height: 17px;
+      margin: 3px 0 0;
+      flex: 0 0 17px;
+      accent-color: var(--ink);
+    }
+
+    .preview,
+    .fee-box,
+    .reference {
+      border: 1px solid #e8e1d2;
+      border-radius: 12px;
+      background: #fbfaf6;
+    }
+
+    .preview {
+      margin-top: 24px;
+      padding: 20px;
+    }
+
+    .preview-label {
+      margin: 0 0 12px;
+      color: #7a6a4b;
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .preview-name {
+      margin: 0;
+      font: 700 1.8rem/1.15 "Cormorant Garamond", serif;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-sub {
+      margin: 8px 0 0;
+      color: #7d7669;
+      font-size: .72rem;
+    }
+
+    .review-section {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .review-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: .85rem;
+    }
+
+    .review-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .8rem;
+    }
+
+    .review-table td {
+      padding: 7px 0;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    .review-table td:first-child {
+      width: 42%;
+      padding-right: 14px;
+      color: var(--muted);
+    }
+
+    .fee-box { margin: 22px 0; padding: 18px; }
+    .fee-label { color: var(--muted); font-size: .72rem; font-weight: 700; text-transform: uppercase; }
+    .fee-amount { margin: 4px 0; font: 700 2rem/1.1 "Cormorant Garamond", serif; }
+    .fee-note, .terms { color: var(--muted); font-size: .78rem; }
+    .terms { white-space: pre-wrap; margin: 18px 0; }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 1px solid var(--ink);
+      border-radius: 9px;
+      background: var(--ink);
+      color: white;
+      font: 700 .82rem Inter, sans-serif;
+      cursor: pointer;
+    }
+
+    .btn.secondary {
+      background: white;
+      color: var(--ink);
+      border-color: #d8dce0;
+    }
+
+    .btn.small {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: .72rem;
+    }
+
+    .error {
+      min-height: 20px;
+      margin: 14px 0 0;
+      color: var(--danger);
+      font-size: .8rem;
+    }
+
+    .status-card { margin-top: 26px; padding: 28px 32px; }
+    .status-card h2 { font-size: 1.65rem; }
+    .status-card .intro { margin-bottom: 20px; }
+    .status-result { margin-top: 16px; color: #46535e; font-size: .84rem; overflow-wrap: anywhere; }
+    .status-result a { color: #805f26; }
+
+    .success-card { padding: 38px 32px; text-align: center; }
+
+    .success-mark {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 18px;
+      border: 1px solid #d9c69b;
+      border-radius: 50%;
+      color: #80652e;
+      font-size: 1.4rem;
+    }
+
+    .reference {
+      margin: 20px auto;
+      padding: 14px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .fine-print {
+      width: min(760px, 100%);
+      margin: 24px auto 0;
+      color: #8a9298;
+      text-align: center;
+      font-size: .72rem;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 640px) {
+      .nav-inner { width: calc(100% - 28px); min-height: 66px; }
+      .brand { font-size: 1.2rem; }
+      .hero { padding: 42px 18px 72px; }
+      .page { width: calc(100% - 22px); margin-top: -34px; }
+      .card-top { padding: 22px 20px 0; }
+      .form-content { padding: 24px 20px 26px; }
+      .fields { grid-template-columns: 1fr; gap: 15px; }
+      .field.full { grid-column: auto; }
+      .status-card { padding: 24px 20px; }
+      .success-card { padding: 30px 20px; }
+      .form-actions .btn { flex: 1; }
+      .review-table td:first-child { width: 46%; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Keith Sweat Fan Card</a>
+      <a class="home-link" href="index.html">Back to home ↗</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Fan Card Application</div>
+      <h1>Make your membership<br>personal.</h1>
+      <p>Complete the application below. Your details will be reviewed before any payment is requested.</p>
+      <p class="hero-note">Independent fan card service · Not an official artist-issued membership</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="application-card" id="application">
+      <div id="form">
+        <div class="card-top">
+          <div class="step-label">
+            <span id="stepName">Personal information</span>
+            <span id="stepCount">Step 1 of 5</span>
+          </div>
+          <div class="progress-track" id="bar" aria-hidden="true"></div>
+        </div>
+        <div class="form-content" id="f"></div>
+      </div>
+
+      <div class="success-card" id="done" hidden>
+        <div class="success-mark">✓</div>
+        <h2>Application received</h2>
+        <p>Your fan card application has been received successfully.</p>
+        <div class="reference">Reference: <span id="ref"></span></div>
+        <p>We’ll review your application and email you when the next step is available.</p>
+        <a class="btn" href="index.html">Return to home</a>
+      </div>
+    </section>
+
+    <section class="status-card" id="status">
+      <h2>Check your application</h2>
+      <p class="intro">Enter the reference number from your confirmation and the email address used on your application.</p>
+
+      <div class="fields">
+        <div class="field">
+          <label for="sr">Application reference</label>
+          <input id="sr" autocomplete="off" placeholder="Enter your reference">
+        </div>
+        <div class="field">
+          <label for="se">Email address</label>
+          <input id="se" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <span></span>
+        <button class="btn" type="button" onclick="check()">Check status</button>
+      </div>
+
+      <div class="status-result" id="so" aria-live="polite"></div>
+    </section>
+
+    <p class="fine-print">Please submit accurate information. Application review does not guarantee approval or card delivery.</p>
+  </main>
+
+  <script>
+    const SB = supabase.createClient(
+      'https://xnrirwqamsggkfgjeose.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhucmlyd3FhbXNnZ2tmZ2plb3NlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MzM1MDIsImV4cCI6MjExMTMwOTUwMn0.8H7ju5qxg45vM0md9azdr8-3XQHEDkd-XldGJj58QTQ'
+    );
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
+
+    const ST = [
+      ['Personal information', [
+        ['full_name', 'Full legal name'],
+        ['dob', 'Date of birth', 'date'],
+        ['email', 'Email address', 'email'],
+        ['phone', 'Phone number', 'tel'],
+        ['country', 'Country'],
+        ['city', 'City'],
+        ['contact_method', 'Preferred contact method', 'select', ['Email', 'Phone', 'WhatsApp']]
+      ]],
+      ['Identification', [
+        ['id_type', 'Identification type', 'select', ['Passport', 'Driver license', 'National ID']],
+        ['id_number', 'Identification number (if required)', 'text', 0],
+        ['id_country', 'Country of issue'],
+        ['id_expiry', 'Expiration date (if applicable)', 'date', 0]
+      ]],
+      ['Card details', [
+        ['card_name', 'Name to print on the card'],
+        ['partner_name', "Partner's full name"],
+        ['card_spelling', 'Preferred card spelling'],
+        ['card_notes', 'Card-printing instructions (optional)', 'textarea', 0]
+      ]],
+      ['Shipping details', [
+        ['ship_name', "Recipient's full name"],
+        ['ship_phone', 'Delivery phone number', 'tel'],
+        ['ship_street', 'Street address'],
+        ['ship_unit', 'Apartment or unit', 'text', 0],
+        ['ship_city', 'City'],
+        ['ship_state', 'State or region'],
+        ['ship_zip', 'Postal code'],
+        ['ship_country', 'Country'],
+        ['ship_notes', 'Delivery instructions', 'textarea', 0],
+        ['ship_confirm', 'I confirm the shipping address is correct', 'checkbox']
+      ]],
+      ['Review and submit', []]
+    ];
+
+    let s = 0;
+    let D = {
+      contact_method: 'Email',
+      id_type: 'Passport'
+    };
+    let S = {};
+
+    const val = (key, value) =>
+      key === 'ship_confirm' ? (value ? 'Confirmed' : 'Not confirmed') : value;
+
+    function fieldHtml([name, label, type = 'text', options]) {
+      const value = D[name] ?? '';
+      const full = type === 'textarea' || type === 'checkbox' ? ' full' : '';
+
+      if (type === 'checkbox') {
+        return `
+          <div class="field full">
+            <label class="check-row">
+              <input
+                type="checkbox"
+                ${value ? 'checked' : ''}
+                onchange="D['${name}']=this.checked">
+              <span>${esc(label)}</span>
+            </label>
+          </div>`;
+      }
+
+      if (type === 'select') {
+        return `
+          <div class="field${full}">
+            <label for="${name}">${esc(label)} *</label>
+            <select id="${name}" onchange="D['${name}']=this.value">
+              ${options.map(option => `
+                <option value="${esc(option)}" ${value === option ? 'selected' : ''}>
+                  ${esc(option)}
+                </option>
+              `).join('')}
+            </select>
+          </div>`;
+      }
+
+      const required = options !== 0;
+      const control = type === 'textarea'
+        ? `<textarea id="${name}" rows="3" oninput="D['${name}']=this.value">${esc(value)}</textarea>`
+        : `<input id="${name}" type="${esc(type)}" value="${esc(value)}" oninput="D['${name}']=this.value;updatePreview()">`;
+
+      return `
+        <div class="field${full}">
+          <label for="${name}">${esc(label)}${required ? ' *' : ''}</label>
+          ${control}
+        </div>`;
+    }
+
+    function updatePreview() {
+      const preview = document.getElementById('preview');
+      if (!preview) return;
+
+      const name = D.card_spelling || D.card_name || 'Your name';
+      const partner = D.partner_name || 'Partner name';
+
+      preview.innerHTML = `
+        <p class="preview-label">Personalized card preview</p>
+        <p class="preview-name">
+          ${esc(name)}
+          <span style="color:#a18a5b">&amp;</span>
+          ${esc(partner)}
+        </p>
+        <p class="preview-sub">Preview only · Final card details are subject to review</p>`;
+    }
+
+    function reviewHtml() {
+      const sections = ST.slice(0, 4).map((section, index) => `
+        <div class="review-section">
+          <div class="review-heading">
+            <span>${esc(section[0])}</span>
+            <button
+              class="btn secondary small"
+              type="button"
+              onclick="s=${index};render()">Edit</button>
+          </div>
+
+          <table class="review-table">
+            ${section[1].map(([key, label]) => `
+              <tr>
+                <td>${esc(label)}</td>
+                <td>${esc(val(key, D[key]) || '—')}</td>
+              </tr>
+            `).join('')}
+          </table>
+        </div>
+      `).join('');
+
+      return `
+        ${sections}
+
+        <div class="fee-box">
+          <div class="fee-label">Membership fee</div>
+          <div class="fee-amount">$${esc(S.fee || '300')} ${esc(S.currency || 'USD')}</div>
+          <div class="fee-note">Payment is requested only after approval.</div>
+        </div>
+
+        <p class="terms">${esc(S.terms || '')}</p>
+
+        <label class="check-row">
+          <input
+            type="checkbox"
+            ${D.agree ? 'checked' : ''}
+            onchange="D.agree=this.checked">
+          <span>I confirm that the information is correct and accept the terms.</span>
+        </label>`;
+    }
+
+    function render() {
+      const [title, fields] = ST[s];
+
+      document.getElementById('stepName').textContent = title;
+      document.getElementById('stepCount').textContent = `Step ${s + 1} of ${ST.length}`;
+
+      document.getElementById('bar').innerHTML = ST.map((_, index) =>
+        `<i class="${index <= s ? 'active' : ''}"></i>`
+      ).join('');
+
+      document.getElementById('f').innerHTML = `
+        <h2>${esc(title)}</h2>
+
+        <p class="intro">
+          ${s === 4
+            ? 'Review your details before submitting. You can return to any section to make changes.'
+            : 'Fields marked with * are required. Your application will be reviewed before payment is requested.'}
+        </p>
+
+        ${s < 4
+          ? `<div class="fields">${fields.map(fieldHtml).join('')}</div>`
+          : reviewHtml()}
+
+        ${s === 2 ? '<div class="preview" id="preview"></div>' : ''}
+
+        <p class="error" id="error" role="alert"></p>
+
+        <div class="form-actions">
+          ${s
+            ? '<button class="btn secondary" type="button" onclick="s--;render()">Back</button>'
+            : '<span></span>'}
+
+          <button class="btn" type="button" onclick="${s < 4 ? 'nextStep()' : 'submitApplication()'}">
+            ${s < 4 ? 'Continue' : 'Submit application'}
+          </button>
+        </div>`;
+
+      updatePreview();
+    }
+
+    function validateStep() {
+      const fields = ST[s][1];
+
+      for (const [key, label, type = 'text', options] of fields) {
+        const value = D[key];
+
+        if (options === 0) continue;
+
+        if (type === 'checkbox' && !value) {
+          return `Please confirm: ${label}.`;
+        }
+
+        if (type !== 'checkbox' && !String(value ?? '').trim()) {
+          return `${label} is required.`;
+        }
+      }
+
+      if (s === 0) {
+        if (!/^\S+@\S+\.\S+$/.test(D.email || '')) {
+          return 'Enter a valid email address.';
+        }
+
+        if (D.dob > new Date().toISOString().slice(0, 10)) {
+          return 'Date of birth cannot be in the future.';
+        }
+      }
+
+      return '';
+    }
+
+    function nextStep() {
+      const message = validateStep();
+      const error = document.getElementById('error');
+
+      if (message) {
+        error.textContent = message;
+        return;
+      }
+
+      s++;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function submitApplication() {
+      const error = document.getElementById('error');
+
+      if (!D.agree) {
+        error.textContent = 'Please confirm the information is correct and accept the terms.';
+        return;
+      }
+
+      for (let index = 0; index < 4; index++) {
+        s = index;
+        const message = validateStep();
+
+        if (message) {
+          render();
+          document.getElementById('error').textContent = message;
+          return;
+        }
+      }
+
+      s = 4;
+      render();
+
+      const submitButton = document.querySelector('#f .form-actions .btn:last-child');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Submitting…';
+
+      const { data, error: submitError } = await SB.rpc(
+        'submit_application',
+        { p: D }
+      );
+
+      if (submitError) {
+        document.getElementById('error').textContent =
+          'We could not submit your application. Please try again.';
+
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit application';
+        console.error(submitError);
+        return;
+      }
+
+      document.getElementById('ref').textContent = data;
+      document.getElementById('form').hidden = true;
+      document.getElementById('done').hidden = false;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Email notification is best-effort. The application is already submitted.
+      try {
+        await SB.functions.invoke('send-email', {
+          body: {
+            ref: data,
+            type: 'application_received'
+          }
+        });
+      } catch (emailError) {
+        console.error(emailError);
+      }
+    }
+
+    async function check() {
+      const output = document.getElementById('so');
+      const reference = document.getElementById('sr').value.trim();
+      const email = document.getElementById('se').value.trim();
+
+      if (!reference || !email) {
+        output.innerHTML = '<p class="error">Enter both your application reference and email address.</p>';
+        return;
+      }
+
+      output.textContent = 'Checking…';
+
+      const { data, error } = await SB.rpc('check_status', {
+        p_ref: reference,
+        p_email: email
+      });
+
+      if (error || !data) {
+        output.innerHTML = '<p class="error">No application found for that reference and email.</p>';
+        return;
+      }
+
+      const status = esc(String(data.status || 'Unknown').replace(/_/g, ' '));
+      const trackingNumber = data.tracking_number ? esc(data.tracking_number) : '';
+      const carrier = data.carrier ? esc(data.carrier) : '';
+      const trackingUrl = /^https:\/\//i.test(data.tracking_url || '')
+        ? data.tracking_url
+        : '';
+
+      output.innerHTML = `
+        <p>Application status: <strong>${status}</strong></p>
+
+        ${trackingNumber ? `
+          <p>
+            ${carrier ? `Carrier: ${carrier} · ` : ''}
+            Tracking:
+            ${trackingUrl
+              ? `<a href="${esc(trackingUrl)}" target="_blank" rel="noopener noreferrer">${trackingNumber}</a>`
+              : trackingNumber}
+          </p>
+        ` : ''}`;
+    }
+
+    (async function initialize() {
+      const { data, error } = await SB.from('settings').select('*');
+
+      if (!error && data) {
+        S = Object.fromEntries(data.map(row => [row.key, row.value]));
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

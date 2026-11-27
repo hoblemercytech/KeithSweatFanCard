@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin · Fan Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+  :root {
+    --admin-ink: #0b1c2c;
+    --admin-ink-soft: #132b40;
+    --admin-gold: #c6a76b;
+    --admin-paper: #f7f5f0;
+    --admin-muted: #77818a;
+    --admin-line: #e6e2d9;
+    --admin-white: #fff;
+    --admin-danger: #a33a35;
+    --admin-shadow: 0 18px 55px rgba(11,28,44,.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--admin-paper);
+    color: var(--admin-ink);
+    font-family: Inter, sans-serif;
+    line-height: 1.55;
+  }
+
+  .wrap {
+    width: min(1180px, calc(100% - 36px));
+    margin: 0 auto;
+  }
+
+  nav {
+    background: var(--admin-ink);
+    color: white;
+    border-bottom: 1px solid rgba(198,167,107,.35);
+  }
+
+  nav .wrap {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+
+  nav a {
+    color: #e5d2a4;
+    text-decoration: none;
+    font-size: .82rem;
+    font-weight: 600;
+  }
+
+  nav a:hover { color: white; }
+
+  .brand {
+    margin-right: auto;
+    color: white;
+    font: 700 1.45rem "Cormorant Garamond", serif;
+  }
+
+  h1, h2, h3 {
+    color: var(--admin-ink);
+    line-height: 1.15;
+  }
+
+  h2 {
+    margin: 0 0 20px;
+    font: 700 2rem "Cormorant Garamond", serif;
+  }
+
+  h3 { font-size: 1rem; }
+
+  .card {
+    padding: 24px;
+    background: var(--admin-white);
+    border: 1px solid rgba(11,28,44,.07);
+    border-radius: 16px;
+    box-shadow: var(--admin-shadow);
+  }
+
+  #login .card { padding: 30px; }
+
+  #login h2 { margin-bottom: 24px; }
+
+  label {
+    display: block;
+    margin: 0 0 16px;
+    color: #344453;
+    font-size: .78rem;
+    font-weight: 700;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+    margin-top: 7px;
+    padding: 11px 12px;
+    border: 1px solid #dcdedc;
+    border-radius: 8px;
+    background: white;
+    color: var(--admin-ink);
+    font: 400 .86rem Inter, sans-serif;
+    outline: none;
+  }
+
+  textarea { min-height: 100px; resize: vertical; }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--admin-gold);
+    box-shadow: 0 0 0 3px rgba(198,167,107,.14);
+  }
+
+  button, .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid var(--admin-ink);
+    border-radius: 8px;
+    background: var(--admin-ink);
+    color: white;
+    font: 700 .8rem Inter, sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .15s, transform .15s;
+  }
+
+  button:hover, .btn:hover {
+    background: var(--admin-ink-soft);
+    transform: translateY(-1px);
+  }
+
+  button.alt, .btn.alt {
+    border-color: #d8dce0;
+    background: white;
+    color: var(--admin-ink);
+  }
+
+  button.alt:hover, .btn.alt:hover { background: #f4f5f5; }
+
+  button.sm, .btn.sm {
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: .72rem;
+  }
+
+  button:disabled { opacity: .6; cursor: not-allowed; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  #stats .card {
+    padding: 18px 20px;
+    border-top: 3px solid var(--admin-gold);
+  }
+
+  #stats h3 {
+    margin: 0;
+    font: 700 2rem "Cormorant Garamond", serif;
+  }
+
+  #stats p {
+    margin: 5px 0 0;
+    color: var(--admin-muted);
+    font-size: .78rem;
+  }
+
+  .tbl {
+    margin-top: 16px;
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .78rem;
+  }
+
+  th {
+    background: #f4f1e9;
+    color: #53606b;
+    text-align: left;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  th, td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--admin-line);
+    vertical-align: middle;
+  }
+
+  td { overflow-wrap: anywhere; }
+
+  tbody tr:hover { background: #fbfaf6; }
+
+  .tag {
+    display: inline-block;
+    padding: 5px 9px;
+    border: 1px solid #e7dcc4;
+    border-radius: 99px;
+    background: #fbf7ee;
+    color: #80652e;
+    font-size: .68rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .err {
+    min-height: 18px;
+    color: var(--admin-danger);
+    font-size: .8rem;
+  }
+
+  dialog {
+    width: min(760px, calc(100% - 24px));
+    max-height: 85vh;
+    padding: 26px;
+    overflow-y: auto;
+    border: 1px solid rgba(11,28,44,.12);
+    border-radius: 16px;
+    background: white;
+    color: var(--admin-ink);
+    box-shadow: 0 24px 80px rgba(0,0,0,.22);
+  }
+
+  dialog::backdrop {
+    background: rgba(6,18,29,.62);
+    backdrop-filter: blur(3px);
+  }
+
+  dialog h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--admin-line);
+  }
+
+  dialog h3 {
+    margin: 22px 0 8px;
+    font: 700 1.25rem "Cormorant Garamond", serif;
+  }
+
+  dialog .row { margin-top: 24px; }
+
+  #set .card, #events .card { margin-top: 16px; }
+
+  @media (max-width: 700px) {
+    .wrap { width: calc(100% - 24px); }
+
+    nav .wrap {
+      padding: 14px 0;
+      gap: 14px;
+    }
+
+    .brand {
+      flex-basis: 100%;
+      font-size: 1.3rem;
+    }
+
+    nav a { font-size: .76rem; }
+
+    #apps .row input,
+    #apps .row select {
+      flex: 1 1 100% !important;
+    }
+
+    .card { padding: 18px; }
+
+    th, td { padding: 11px 12px; }
+
+    dialog { padding: 20px; }
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body>
+<div id="login" class="wrap" style="max-width:380px;padding-top:12vh"><div class="card"><h2>Admin sign in</h2><label>Email<input id="em" type="email"></label><label>Password<input id="pw" type="password"></label><p class="err" id="le"></p><p class="row"><button class="btn" onclick="signIn()">Sign in</button></p></div></div>
+<div id="app" hidden>
+<nav><div class="wrap"><span class="brand">Fan Card Admin</span><a href="#" onclick="tab('apps')">Applications</a><a href="#" onclick="tab('events')">Events</a><a href="#" onclick="tab('set')">Settings</a><a href="#" onclick="SB.auth.signOut().then(()=>location.reload())">Sign out</a></div></nav>
+<div class="wrap" style="padding-top:24px">
+<div id="apps"><div class="grid" id="stats"></div><div class="row"><input id="q" placeholder="Search name, email, reference" oninput="draw()" style="flex:2"><select id="fs" onchange="draw()" style="flex:1"><option value="">All statuses</option></select></div><div class="card tbl"><table id="tb"></table></div></div>
+<div id="events" hidden><p class="row"><button class="btn" onclick="evForm()">Add event</button></p><div class="card tbl"><table id="et"></table></div></div>
+<div id="set" hidden><div class="card"><p class="row"><button class="btn" onclick="setForm()">Edit settings</button></p><div id="sv"></div></div></div>
+</div></div>
+<dialog id="dlg"></dialog><dialog id="ask"></dialog>
+<script>
+const SB=supabase.createClient('https://xnrirwqamsggkfgjeose.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhucmlyd3FhbXNnZ2tmZ2plb3NlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MzM1MDIsImV4cCI6MjExMTMwOTUwMn0.8H7ju5qxg45vM0md9azdr8-3XQHEDkd-XldGJj58QTQ');
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FLOW=['submitted','under_review','address_confirmation','card_preparation','ready_for_payment','paid','preparing_shipment','shipped','delivered'];
+const idx=s=>FLOW.indexOf(s),lab=s=>s.replace(/_/g,' ');
+let apps=[],uid,cur;
+async function signIn(){const {data,error}=await SB.auth.signInWithPassword({email:em.value,password:pw.value});if(error)return le.textContent=error.message;boot()}
+async function boot(){const {data:{user}}=await SB.auth.getUser();if(!user)return;
+ const { data: a, error: adminError } = await SB
+ .from('admins')
+ .select('user_id')
+ .eq('user_id', user.id)
+ .maybeSingle();
+
+if (adminError || !a) {
+ await SB.auth.signOut();
+ le.textContent = 'This account is not an administrator.';
+ return;
+}
+ if(!a){await SB.auth.signOut();le.textContent='This account is not an administrator.';return}
+ uid=user.id;login.hidden=true;app.hidden=false;fs.innerHTML+=[...FLOW,'rejected','cancelled'].map(x=>`<option value="${x}">${lab(x)}</option>`).join('');load()}
+function tab(t){['apps','events','set'].forEach(x=>$('#'+x).hidden=x!=t);({apps:load,events:loadEv,set:loadSet})[t]()}
+async function log(action,id,d){await SB.from('admin_audit_logs').insert({admin_id:uid,application_id:id||null,action,details:d||null})}
+// ---------- applications
+async function load(){apps=(await SB.from('applications').select('*').order('created_at',{ascending:false})).data||[];
+ const c=f=>apps.filter(f).length;
+ stats.innerHTML=[['Total',apps.length],['New',c(a=>a.status=='submitted')],['Under review',c(a=>['under_review','address_confirmation','card_preparation'].includes(a.status))],['Ready for payment',c(a=>a.status=='ready_for_payment')],['Paid',c(a=>idx(a.status)>=5)],['Shipped',c(a=>a.status=='shipped')],['Delivered',c(a=>a.status=='delivered')]].map(([k,v])=>`<div class="card"><h3>${v}</h3><p>${k}</p></div>`).join('');draw()}
+function draw(){const t=q.value.toLowerCase(),f=fs.value;
+ tb.innerHTML='<tr><th>Ref</th><th>Applicant</th><th>Email</th><th>Date</th><th>Card names</th><th>Status</th><th>Payment</th><th>Shipping</th><th></th></tr>'+apps.filter(a=>(!f||a.status==f)&&(a.ref+a.full_name+a.email).toLowerCase().includes(t)).map(a=>`<tr><td>${esc(a.ref)}</td><td>${esc(a.full_name)}</td><td>${esc(a.email)}</td><td>${a.created_at.slice(0,10)}</td><td>${esc(a.card_name)} &amp; ${esc(a.partner_name)}</td><td><span class="tag">${lab(a.status)}</span></td><td>${idx(a.status)>=5?'Paid':'Unpaid'}</td><td>${a.status=='shipped'||a.status=='delivered'?lab(a.status):'-'}</td><td><button class="btn sm" onclick="openApp('${a.id}')">Open</button></td></tr>`).join('')}
+function ask(t,f,d={}){return new Promise(r=>{const m=$('#ask');
+ m.innerHTML=`<form method="dialog"><h3>${esc(t)}</h3>${f.map(([n,l,ty,rq,o])=>`<label>${esc(l)}${ty=='textarea'?`<textarea name="${n}" rows="4" ${rq?'required':''}>${esc(d[n])}</textarea>`:ty=='select'?`<select name="${n}">${o.map(x=>`<option ${d[n]==x?'selected':''}>${x}</option>`).join('')}</select>`:`<input name="${n}" type="${ty}" value="${esc(d[n])}" ${rq?'required':''}>`}</label>`).join('')}<p class="row"><button class="btn">Save</button><button class="btn alt" type="button" onclick="$('#ask').close()">Cancel</button></p></form>`;
+ m.onclose=()=>r(null);m.querySelector('form').onsubmit=e=>{const v=Object.fromEntries(new FormData(e.target));f.forEach(x=>x[2]=='checkbox'&&(v[x[0]]=!!v[x[0]]));m.onclose=null;r(v)};m.showModal()})}
+async function mail(ref,type){const {data,error}=await SB.functions.invoke('send-email',{body:{ref,type}});if(error||data?.error)alert('Email failed. Use Retry in the email history.')}
+async function go(a,status,type,extra={}){const u={...extra};if(status)u.status=status;
+ const {error}=await SB.from('applications').update(u).eq('id',a.id);if(error)return alert(error.message);
+ await log(type||status||'update',a.id,{status,...extra});if(type)await mail(a.ref,type);await load();openApp(a.id)}
+const note=(t,type)=>async a=>{const v=await ask(t,[['admin_note','Message to applicant','textarea',1]]);v&&go(a,null,type,v)};
+const ACT={
+ submitted:[['Start review',a=>go(a,'under_review')]],
+ under_review:[['Approve',a=>go(a,'address_confirmation','application_approved')],['Request corrections',note('Request corrections','correction_requested')],['Reject',async a=>{const v=await ask('Reject application',[['admin_note','Reason (sent to applicant)','textarea',0]]);v&&go(a,'rejected','application_rejected',v)}]],
+ address_confirmation:[['Confirm Shipping Address',a=>go(a,'card_preparation')],['Request address correction',note('Request address correction','address_correction')]],
+ card_preparation:[['Mark Card as Ready',a=>confirm('Send the "card ready" email with the fee and payment instructions?')&&go(a,'ready_for_payment','card_ready')]],
+ ready_for_payment:[['Mark as Paid',async a=>{const v=await ask('Confirm payment',[['amount','Amount paid','number',1],['currency','Currency','text',1],['method','Payment method','text',1],['reference','Payment reference','text',1],['paid_at','Payment date','date',1],['ok','I confirm this payment was received and verified','checkbox',1]],{currency:'USD'});if(!v)return;
+  const {error}=await SB.from('payments').insert({application_id:a.id,amount:v.amount,currency:v.currency,method:v.method,reference:v.reference,paid_at:v.paid_at,verified_by:uid,verified_at:new Date().toISOString()});if(error)return alert(error.message);go(a,'preparing_shipment','payment_confirmed')}]],
+ preparing_shipment:[['Mark as Shipped',async a=>{const v=await ask('Shipment details (only after handing to carrier)',[['carrier','Carrier','text',1],['tracking_number','Tracking number','text',1],['tracking_url','Tracking URL','url',0],['shipped_at','Shipping date','date',1]]);if(!v)return;
+  const {error}=await SB.from('shipments').insert({application_id:a.id,...v});if(error)return alert(error.message);go(a,'shipped','card_shipped')}]],
+ shipped:[['Mark as Delivered',async a=>{const v=await ask('Delivery date',[['d','Delivered on','date',1]]);if(!v)return;await SB.from('shipments').update({delivered_at:v.d,status:'delivered'}).eq('application_id',a.id);go(a,'delivered','card_delivered')}]]};
+const grp=(t,a,k)=>`<h3 style="margin-top:14px">${t}</h3><table>${k.map(x=>a[x]?`<tr><td>${x.replace(/_/g,' ')}</td><td>${esc(a[x])}</td></tr>`:'').join('')}</table>`;
+async function openApp(id){const a=apps.find(x=>x.id==id);cur=a;
+ const [p,sh,em]=await Promise.all([SB.from('payments').select('*').eq('application_id',id),SB.from('shipments').select('*').eq('application_id',id),SB.from('email_notifications').select('*').eq('application_id',id).order('created_at',{ascending:false})]);
+ const acts=[...(ACT[a.status]||[]),...(idx(a.status)>=0&&a.status!='delivered'?[['Cancel application',x=>confirm('Cancel this application?')&&go(x,'cancelled','application_rejected')]]:[])];
+ window._acts=acts;
+ dlg.innerHTML=`<h2>${esc(a.ref)} <span class="tag">${lab(a.status)}</span></h2>${grp('Applicant',a,['full_name','dob','email','phone','country','city','contact_method'])}${grp('Identification',a,['id_type','id_number','id_country','id_expiry'])}${grp('Card',a,['card_name','partner_name','card_spelling','card_notes'])}${grp('Shipping address',a,['ship_name','ship_phone','ship_street','ship_unit','ship_city','ship_state','ship_zip','ship_country','ship_notes'])}
+ <h3 style="margin-top:14px">Payment</h3>${(p.data||[]).map(x=>`<p>${x.amount} ${esc(x.currency)} via ${esc(x.method)}, ref ${esc(x.reference)}, ${x.paid_at}</p>`).join('')||'<p>None</p>'}
+ <h3 style="margin-top:14px">Shipping</h3>${(sh.data||[]).map(x=>`<p>${esc(x.carrier)} ${esc(x.tracking_number)}, shipped ${x.shipped_at}${x.delivered_at?', delivered '+x.delivered_at:''}</p>`).join('')||'<p>None</p>'}
+ <h3 style="margin-top:14px">Emails</h3>${(em.data||[]).map(x=>`<p>${x.created_at.slice(0,16).replace('T',' ')} ${esc(x.type)} <span class="tag">${x.status}</span>${x.status=='failed'?` <button class="btn sm" onclick="mail('${a.ref}','${x.type}').then(()=>openApp('${id}'))">Retry</button>`:''}</p>`).join('')||'<p>None</p>'}
+ <div class="row">${acts.map((x,i)=>`<button class="btn" onclick="_acts[${i}][1](cur)">${x[0]}</button>`).join('')}<button class="btn alt" onclick="dlg.close()">Close</button></div>`;
+ dlg.showModal()}
+// ---------- events
+const EF=[['name','Event name','text',1],['artist','Artist','text',1],['event_date','Date','date',1],['event_time','Time (if confirmed)','text',0],['venue','Venue','text',1],['city','City','text',1],['country','Country','text',1],['source_url','Official source URL','url',1],['ticket_url','Ticket URL','url',0],['image_url','Event image URL','url',0],['status','Event status','select',1,['pending','verified']]];
+let evs=[];
+async function loadEv(){evs=(await SB.from('events').select('*').order('event_date')).data||[];
+ et.innerHTML='<tr><th>Event</th><th>Date</th><th>Where</th><th>Status</th><th></th></tr>'+evs.map(e=>`<tr><td>${esc(e.name)}</td><td>${e.event_date}</td><td>${esc(e.city)}, ${esc(e.country)}</td><td><span class="tag">${e.status}${e.published?' / published':''}</span></td><td><div class="row" style="margin:0"><button class="btn sm" onclick="evForm('${e.id}')">Edit</button><button class="btn sm" onclick="pub('${e.id}',${!e.published})">${e.published?'Unpublish':'Publish'}</button><button class="btn sm alt" style="color:inherit" onclick="delEv('${e.id}')">Delete</button></div></td></tr>`).join('')}
+async function evForm(id){const e=evs.find(x=>x.id==id)||{artist:'Keith Sweat'};const v=await ask(id?'Edit event':'Add event',EF,e);if(!v)return;
+ const r=id?await SB.from('events').update(v).eq('id',id):await SB.from('events').insert(v);if(r.error)return alert(r.error.message);log(id?'event_edit':'event_add');loadEv()}
+async function pub(id,p){const {error}=await SB.from('events').update({published:p}).eq('id',id);if(error)return alert('Only verified events can be published.');log(p?'event_publish':'event_unpublish');loadEv()}
+async function delEv(id){if(!confirm('Delete this event?'))return;await SB.from('events').delete().eq('id',id);log('event_delete');loadEv()}
+// ---------- settings
+const SF=[['fee','Membership fee','number',1],['currency','Currency','text',1],['contact_email','Contact email','email',1],['support_phone','Support phone','tel',0],['payment_instructions','Payment instructions (emailed when card is ready)','textarea',1],['terms','Membership terms','textarea',0],['privacy','Privacy policy','textarea',0]];
+let cfg={};
+async function loadSet(){cfg=Object.fromEntries(((await SB.from('settings').select('*')).data||[]).map(r=>[r.key,r.value]));sv.innerHTML=SF.map(f=>`<p><b>${f[1]}</b><br>${esc(cfg[f[0]])||'-'}</p>`).join('')}
+async function setForm(){const v=await ask('Settings',SF,cfg);if(!v)return;const {error}=await SB.from('settings').upsert(Object.entries(v).map(([key,value])=>({key,value:String(value)})));if(error)return alert(error.message);log('settings_update');loadSet()}
+boot();
+</script></body></html>
